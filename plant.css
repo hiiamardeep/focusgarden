@@ -1,0 +1,182 @@
+/* Focus Garden — beautiful plant-specific styles */
+
+.plant-card {
+  padding: 1.25rem 1rem 1.5rem;
+  position: relative;
+  isolation: isolate;
+}
+
+.plant-card::before {
+  content: "";
+  position: absolute;
+  width: 18rem;
+  height: 18rem;
+  left: 50%;
+  top: 2rem;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--moss) 13%, transparent),
+    transparent 68%
+  );
+  filter: blur(10px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.plant-dots {
+  background-image:
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--moss) 22%, transparent) 1px,
+      transparent 1.2px
+    );
+  background-size: 22px 22px;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 18%,
+    black 78%,
+    transparent
+  );
+}
+
+.plant-wrap {
+  position: relative;
+  filter: drop-shadow(
+    0 18px 22px color-mix(in srgb, var(--dmoss) 12%, transparent)
+  );
+}
+
+.plant-wrap::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 7%;
+  width: 38%;
+  height: 10%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--dmoss) 18%, transparent);
+  filter: blur(9px);
+  z-index: -1;
+}
+
+.plant-wrap svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Gentle breathing movement */
+.plant-sway {
+  transform-origin: 50% 100%;
+  animation: plantSway 5.5s cubic-bezier(.45, .05, .55, .95) infinite;
+}
+
+@keyframes plantSway {
+  0%, 100% { transform: rotate(-1.4deg) translateY(0); }
+  50% { transform: rotate(1.4deg) translateY(-1px); }
+}
+
+/* Organic leaf entrance */
+.leaf-pop {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: leafBloom 0.8s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes leafBloom {
+  0% {
+    transform: scale(.2) rotate(-8deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.06) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+/* Soft flower entrance */
+.flower-pop {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: flowerBloom 1s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes flowerBloom {
+  0% {
+    transform: scale(.15) rotate(-18deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.08) rotate(4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+/* Tiny floating growth particles */
+.particle {
+  animation: firefly 4.5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes firefly {
+  0%, 100% {
+    transform: translate3d(0, 2px, 0) scale(.8);
+    opacity: .25;
+  }
+  50% {
+    transform: translate3d(0, -9px, 0) scale(1.2);
+    opacity: .9;
+  }
+}
+
+/* Responsive */
+@media (min-width: 640px) {
+  .plant-card {
+    padding: 1.5rem 1.25rem 1.75rem;
+  }
+
+  .plant-card::before {
+    width: 22rem;
+    height: 22rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .plant-card {
+    padding: 1rem 0.75rem 1.1rem;
+  }
+
+  .plant-card::before {
+    width: 15rem;
+    height: 15rem;
+    top: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .plant-card {
+    min-height: 34rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plant-sway,
+  .leaf-pop,
+  .flower-pop,
+  .particle {
+    animation: none !important;
+  }
+}
